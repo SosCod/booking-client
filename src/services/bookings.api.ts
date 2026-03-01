@@ -1,0 +1,68 @@
+// src/services/bookings.api.ts
+import { Booking } from '@/src/types/booking';
+
+const API_URL = 'http://localhost:4000/api/bookings';
+
+export async function getBookingById(
+  id: number,
+  token?: string,
+): Promise<Booking> {
+  try {
+    const headers: HeadersInit = {};
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
+    }
+
+    const response = await fetch(`${API_URL}/${id}`, {
+      headers,
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(
+        errorData.error || `Error al obtener reserva con ID ${id}`,
+      );
+    }
+    return await response.json();
+  } catch (error) {
+    console.error(`Error en getBookingById para ID ${id}:`, error);
+    throw error;
+  }
+}
+
+export async function createBooking(
+  bookingData: {
+    roomId: number;
+    checkIn: string;
+    checkOut: string;
+    guests: number;
+    specialRequests?: string;
+  },
+  token?: string,
+): Promise<Booking> {
+  try {
+    const headers: HeadersInit = {
+      'Content-Type': 'application/json',
+    };
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
+    }
+
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(bookingData),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(
+        errorData.message || errorData.error || 'Error al crear la reserva',
+      );
+    }
+    return await response.json();
+  } catch (error) {
+    console.error('Error en createBooking:', error);
+    throw error;
+  }
+}
