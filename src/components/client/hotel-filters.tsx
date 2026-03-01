@@ -11,6 +11,7 @@ import {
 import { Button } from '@/src/components/ui/button';
 import { MapPin, Star } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 
 interface HotelFiltersProps {
   onFilterChange: (filters: {
@@ -52,9 +53,11 @@ export default function HotelFilters({
       {/* Map Placeholder */}
       <Card className="overflow-hidden border-gray-200">
         <div className="relative h-32 bg-slate-100 flex items-center justify-center group cursor-pointer">
-          <img
+          <Image
             src="https://maps.googleapis.com/maps/api/staticmap?center=-13.5319,-71.9675&zoom=13&size=400x200&sensor=false&key="
             alt="Localización en el mapa"
+            width={400}
+            height={200}
             className="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity"
           />
           <div className="absolute inset-0 flex items-center justify-center">

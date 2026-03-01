@@ -39,7 +39,6 @@ interface RoomCardProps {
   onBook: (room: any) => void;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const amenityIcons: Record<string, any> = {
   wifi: Wifi,
   tv: Tv,

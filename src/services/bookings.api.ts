@@ -66,3 +66,18 @@ export async function createBooking(
     throw error;
   }
 }
+
+export async function getRoomOccupancy(
+  roomId: number,
+): Promise<{ checkIn: string; checkOut: string }[]> {
+  try {
+    const response = await fetch(`${API_URL}/occupancy/${roomId}`);
+    if (!response.ok) {
+      throw new Error('Error al obtener ocupación');
+    }
+    return await response.json();
+  } catch (error) {
+    console.error('Error en getRoomOccupancy:', error);
+    return [];
+  }
+}
