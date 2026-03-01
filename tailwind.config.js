@@ -1,6 +1,4 @@
 /** @type {import('tailwindcss').Config} */
-
-import { withUt } from "uploadthing/tw"; // Importa withUt
 const config = {
   darkMode: ['class'],
   content: [
@@ -10,7 +8,6 @@ const config = {
     './src/components/admin/ui**/*.{js,ts,jsx,tsx}',
     './src/admin/**/*.{js,ts,jsx,tsx,mdx}',
     './src/**/*.{js,ts,jsx,tsx}',
-
   ],
   theme: {
     extend: {
@@ -66,8 +63,8 @@ const config = {
           accent: 'hsl(var(--sidebar-accent))',
           'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
           border: 'hsl(var(--sidebar-border))',
-          ring: 'hsl(var(--sidebar-ring))'
-        }
+          ring: 'hsl(var(--sidebar-ring))',
+        },
       },
       keyframes: {
         'accordion-down': {
@@ -92,4 +89,4 @@ const config = {
   ],
 };
 
-export default withUt(config);
+export default config;
